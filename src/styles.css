@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0d0d12;
+  --color-surface: #17171f;
+  --color-elevated: #20202a;
+  --color-fg: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-subtle: #71717a;
+  --color-primary: #a78bfa;
+  --color-primary-strong: #8b5cf6;
+  --color-on-primary: #0d0d12;
+  --color-accent: #a78bfa;
+  --color-line: color-mix(in oklab, var(--color-fg) 12%, transparent);
+  --color-line-strong: color-mix(in oklab, var(--color-fg) 20%, transparent);
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Manrope", ui-sans-serif, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+:root {
+  --motion-quick: 150ms;
+  --motion-fast: 250ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background:
+      radial-gradient(900px 420px at 0% -10%, #1c1830 0%, transparent 60%),
+      radial-gradient(800px 380px at 100% 0%, #141820 0%, transparent 55%),
+      var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-primary) 35%, transparent);
+    color: var(--color-fg);
+  }
+}
+
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: page-rise var(--motion-fast) var(--ease-smooth-out);
+}
+
+details .chevron {
+  transition: transform var(--motion-quick) var(--ease-smooth-out);
+}
+
+details[open] .chevron {
+  transform: rotate(90deg);
+}
+
+.toast-stack {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 40;
+  display: grid;
+  gap: 0.5rem;
+  width: min(24rem, calc(100% - 1.5rem));
+  transform: translateX(-50%);
+}
+
+.toast {
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-elevated);
+  padding: 0.75rem 1rem;
+  animation: toast-in var(--motion-fast) var(--ease-smooth-out);
+}
+
+.hero-body {
+  transform: scale(var(--s));
+  transform-origin: center bottom;
+}
+
+.hero-body path {
+  transition: stroke-width 1s var(--ease-smooth-out);
+}
+
+.hero-body.is-growing {
+  animation: body-grow 1s var(--ease-smooth-out);
+}
+
+@keyframes body-grow {
+  0% {
+    transform: scale(calc(var(--s) * 0.5));
+  }
+  42% {
+    transform: scale(calc(var(--s) * 1.16));
+  }
+  100% {
+    transform: scale(var(--s));
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+input[type="checkbox"] {
+  accent-color: var(--color-primary);
+}
+
+/* Telegram theme supplied its own background: drop the dark-only glow. */
+html[data-tg-theme="1"] body {
+  background: var(--color-bg);
+}
+
+html[data-tg="1"] .tg-desktop {
+  display: none;
+}
+
+html[data-tg="1"] .tg-main {
+  padding-left: 0;
+}
+
+.nav-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.sheet-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+
+  details .chevron {
+    transition: none;
+  }
+
+  .toast,
+  .hero-body,
+  .hero-body path {
+    animation: none;
+    transition: none;
+  }
+}
